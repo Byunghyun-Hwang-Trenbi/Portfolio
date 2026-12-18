@@ -1,4 +1,4 @@
-# Bayesian Ordered Probit Analysis of Liver Cirrhosis Stages
+<img width="1566" height="832" alt="image" src="https://github.com/user-attachments/assets/f45f1acd-6465-4bc4-bd8b-e08447700259" /># Bayesian Ordered Probit Analysis of Liver Cirrhosis Stages
 
 Modeling how four blood biomarkers relate to histological cirrhosis stage (1–4) using a Bayesian ordered probit model in JAGS.
 
