@@ -5,9 +5,10 @@ Data Scientist focused on forecasting, statistical modeling, and survival analys
 ## 🏢 Industry Experience
 
 **Surgery Forecasting Model, Data Science Intern at Cochlear**
-- Built a two-model forecast (lead and funnel) for annual implant surgery volume, combining LightGBM with Kaplan-Meier and CDF adjustment for right-censored leads and a Weibull model for conversion speed.
-- Validated with one-year-back backtesting and deployed an interactive Streamlit dashboard in Snowflake.
-- Code and data are confidential; I am happy to discuss it in an interview.
+- Built an end-to-end forecasting pipeline in Snowflake (SQL, Python) to predict global cochlear implant surgery volumes and stage-to-surgery conversion speed, delivering three models and a stakeholder-facing dashboard.
+- Forecasted surgeries from marketing leads that bypass the sales pipeline by combining LightGBM with Kaplan-Meier estimation to correct right-censoring bias; reached <10% backtest error in key countries.
+- Forecasted surgeries from candidates in the 5-stage care-plan sales funnel using LightGBM with CDF-based censoring adjustment, and modeled stage-level conversion speed with Weibull regression (C-index 0.72); reached <10% backtest error in key countries.
+- Designed and deployed an interactive Streamlit dashboard in Snowflake that lets non-technical sales and marketing stakeholders explore forecasts and simulate scenarios, iterating on their feedback before release.
 
 ## ⭐ Featured Projects
 
