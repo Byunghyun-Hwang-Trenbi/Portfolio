@@ -5,9 +5,7 @@ Data Scientist & Engineer bridging the gap between raw data and business growth.
 ### ⭐ Featured Projects
 
 ### 🛠️ Data Engineering & Infrastructure
-1. Diabetes Risk Analysis
-- Built a production-level pipeline on Databricks using Medallion Architecture (Bronze/Silver/Gold). Includes Ad-hoc analysis for deep-dive clinical insights.
-2. In-Game Purchase Prediction & Analysis
+1. In-Game Purchase Prediction & Analysis
 - Developed a PySpark-based pipeline for RPG player behavioral logs. Identified the "Progression Paradox" affecting purchase intent.
 
 ### 📊 Advanced Analytics & Statistics
