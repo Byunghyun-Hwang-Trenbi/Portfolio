@@ -10,14 +10,13 @@
 
 ## 🛠️ Approach
 
-The forecast combines two sub-models, built separately because the two groups behave differently.
+The forecast combines a lead model and a funnel model (plus a Weibull conversion-speed model), built separately because the two groups behave differently.
 
 - **Lead model:** Prospective patients acquired through marketing. They respond strongly to campaigns but take longer to reach surgery.
-  - **LightGBM + Kaplan-Meier** to estimate conversion probability.
-  - **CDF-based adjustment** for right-censored (immature) leads, since standard LightGBM alone produced high forecast errors.
+  - **LightGBM + Kaplan-Meier** to estimate conversion probability and correct right-censoring bias among immature leads, since standard LightGBM alone produced high forecast errors.
 - **Funnel model:** Candidates already enrolled in care plans. They are barely affected by marketing and convert faster.
-  - **LightGBM + CDF** for surgery volume.
-  - **Weibull survival model** for conversion velocity, used to rank how quickly patients at each stage are expected to reach surgery.
+  - **LightGBM + CDF-based censoring adjustment** for surgery volume.
+  - **Weibull survival model** for stage-level conversion velocity (C-index 0.72), used to rank how quickly patients at each stage are expected to reach surgery.
 - **Total forecast:** (Lead forecast + Funnel forecast) × bilateral surgery modifier.
 
 ## 🧪 Validation
@@ -25,7 +24,7 @@ The forecast combines two sub-models, built separately because the two groups be
 - **Backtesting:** The forecast origin was shifted one year back, the model was trained only on information available at that point, and its forecast was compared with actual surgeries over the following year.
 - **Funnel model:** Monthly point-in-time snapshots (up to six) of active care plans with no recorded surgery.
 - **Lead model:** Leads created between a fixed base date and the forecast origin.
-- **Results (approximate):** Single-digit forecast errors for the funnel model across regions, and errors under about 14% for the lead model.
+- **Results (approximate):** Single-digit forecast errors for the funnel model across regions. The lead model was under 10% in most key markets and under about 14% in all.
 
 ## 📊 Deliverable
 
