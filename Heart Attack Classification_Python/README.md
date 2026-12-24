@@ -1,19 +1,28 @@
-📌 Project Overview
-- This project focuses on developing a high-precision machine learning pipeline to predict heart attack risks and segment high-risk patient groups. By integrating rigorous statistical testing, advanced imbalance handling (SMOTE), and unsupervised learning (PCA & K-Means), I built a model that not only predicts risk but also identifies hidden physiological patterns in patient data.
+## 📌 Project Overview
+This project classifies heart attack cases in a dataset of 1,319 records with eight features, using statistical testing, classification models and clustering.
 
-🛠️ Tech Stack & Methodologies
-- Analysis: Python (Pandas, NumPy, Scipy)
-- Machine Learning: Scikit-learn (Classification, GridSearch, PCA, K-Means)
-- Imbalance Handling: Imbalanced-learn (SMOTE)
-- Visualization: Seaborn, Matplotlib
+## 🛠️ Tech Stack & Methodologies
+- **Analysis:** Python (Pandas, NumPy, SciPy)
+- **Machine Learning:** Scikit-learn (Logistic Regression, Decision Tree, Random Forest, GridSearchCV, K-Means, PCA)
+- **Imbalance Handling:** Imbalanced-learn (SMOTE)
+- **Visualization:** Seaborn, Matplotlib
 
-📊 Advanced Engineering & Analysis
-- Statistical Foundation: Conducted Shapiro-Wilk and Mann-Whitney U tests to validate data distribution, ensuring the selection of appropriate non-parametric modeling techniques.
-- Handling Data Imbalance: Implemented SMOTE (Synthetic Minority Over-sampling Technique) to address class imbalance, significantly improving the model's ability to detect minority high-risk cases (Recall/F1-score).
-- Model Optimization: Performed Hyperparameter Tuning via GridSearchCV for Random Forest and Decision Tree models to maximize predictive accuracy.
-- Unsupervised Risk Segmentation: Applied PCA for dimensionality reduction followed by K-Means Clustering to categorize patients into distinct risk profiles, enabling targeted clinical intervention strategies.
+## 📊 Analysis
+- **Statistical testing:** Used Shapiro-Wilk tests to check normality, then applied Mann-Whitney U, Kruskal-Wallis and Chi-Square tests.
+- **Modeling:** Applied SMOTE to the training data only and tuned three classifiers with GridSearchCV.
+- **Clustering:** Scaled all features, ran K-Means and visualized the clusters with PCA.
 
-🖥️ Key Results & Actionable Insights
-- Optimal Model Performance: Achieved robust classification results through systematic model comparison and tuning.
-- High-Risk Profiling: Identified specific physiological thresholds (e.g., chest pain type, max heart rate) that serve as primary indicators for cardiac events.
-- Strategic Recommendation: Proposed a Targeted Intervention Model where PCA-based clustering identifies "silent" high-risk groups that might be missed by standard linear analysis.
+## 🖥️ Key Results
+| Model | Test accuracy |
+|---|---|
+| Logistic Regression | 81% |
+| Decision Tree | 98% |
+| Random Forest | 97% |
+
+- Troponin and CK-MB were the strongest markers.
+- Without these two markers, 10-fold Random Forest accuracy fell from 99% to 64% (baseline: 61%).
+- Clustering showed weak separation (silhouette ≈ 0.20) and did not identify a distinct high-risk group.
+
+## ⚠️ Limitations
+- Troponin and CK-MB are diagnostic markers, so this is classification at diagnosis, not early risk prediction.
+- Some implausible values (e.g. heart rate of 1111) were not removed.
